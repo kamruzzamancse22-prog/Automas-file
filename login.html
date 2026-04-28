@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Login | Automas Technologies</title>
+
+    <meta content="" name="description">
+    <meta content="" name="keywords">
+    <!-- Favicons -->
+    <link href="https://automas.com.bd/assets/img/automas-favicon.png" rel="icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.gstatic.com" rel="preconnect">
+    <link
+        href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+        rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="external-css/bootstrap.min.css" rel="stylesheet">
+    <link href="external-css/bootstrap-icons.css" rel="stylesheet">
+    <link href="external-css/boxicons.css" rel="stylesheet">
+    <link href="external-css/quill-snow.css" rel="stylesheet">
+    <link href="external-css/quill-bubble.css" rel="stylesheet">
+    <link href="external-css/remixicon.css" rel="stylesheet">
+    <link href="external-css/simple-database.css" rel="stylesheet">
+    <link href="external-css/toastr-min.css" rel="stylesheet">
+    <!-- Template Main CSS File -->
+    <link href="main-css/admin.css" rel="stylesheet">
+        </head>
+
+<body>
+        <main class="d-flex align-items-center min-vh-100 py-4">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-11 col-sm-8 col-md-6 col-lg-4">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-4">
+
+                            <!-- Logo -->
+                            <div class="text-center mb-4">
+                                <a href="index.html" class="d-inline-block">
+                                    <img src="https://automas.com.bd/app/img//system_logo.png" alt="Logo" class="img-fluid"
+                                        style="max-height: 30px;">
+                                </a>
+                            </div>
+
+                            <!-- Login Form -->
+                             <!-- action="https://automas.com.bd/doLogin"  -->
+                            <form method="POST" action="https://automas.com.bd/doLogin" class="needs-validation" novalidate>
+                                <input type="hidden" name="_token" value="87tv9w7CwR6RiWmcIaVirIxJouFPdRDdDlJT8hpH" autocomplete="off">
+                                <div class="mb-3">
+                                    <label for="emailID" class="form-label">Email</label>
+                                    <input type="email" id="emailID" name="email" class="form-control" required>
+                                    <div class="invalid-feedback">Please enter your email.</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="passwordID" class="form-label">Password</label>
+                                    <div class="input-group">
+                                        <input type="password" id="passwordID" name="password" class="form-control"
+                                            required>
+                                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                            <i class="bi bi-eye-slash" id="passwordIcon"></i>
+                                        </button>
+                                    </div>
+                                    <div class="invalid-feedback">Please enter your password!</div>
+                                </div>
+
+                                <div class="d-grid mb-3">
+                                    <button class="btn btn-primary" type="submit">Login</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+        <a href="#" class="back-to-top d-flex align-items-center justify-content-center">
+        <i class="bi bi-arrow-up-short"></i>
+    </a>
+    <!-- External Js -->
+    <script src="external-js/jquery-min.js"></script>
+    <script src="external-js/apexcharts.min.js"></script>
+    <script src="external-js/bootstrap-bundle.js"></script>
+    <script src="external-js/chart.umd.js"></script>
+    <script src="external-js/echarts.min.js"></script>
+    <script src="external-js/quill.js"></script>
+    <script src="external-js/simple-datatables.js"></script>
+    <script src="external-js/tinymce.min.js"></script>
+    <script src="external-js/emailform-validate.js"></script>
+    <script src="external-js/toastr.min.js"></script>
+
+    <!-- Template Main JS File -->
+    <script src="main-js/main.js"></script>
+
+    <!-- Toastr Global Options -->
+    <script>
+        toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-top-right",
+            "timeOut": "2000"
+        };
+
+                    toastr.success('You have been logged out successfully.');
+            </script>
+
+    <script>
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            preloader.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 100); // Wait for fade-out transition to complete
+        });
+    </script>
+        <script>
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('passwordID');
+            const icon = document.getElementById('passwordIcon');
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            icon.classList.toggle('bi-eye');
+            icon.classList.toggle('bi-eye-slash');
+        });
+    </script>
+</body>
+
+</html>
